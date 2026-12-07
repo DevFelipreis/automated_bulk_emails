@@ -100,9 +100,9 @@ Este projeto é licenciado sob a GNU GENERAL PUBLIC LICENSE. Consulte o arquivo 
 
 ## Contato
 
-- **Nome**: Luiz Felipe Reis
-- **E-mail**: [Email](mailto:lfreistech@gmail.com)
-- **Portfólio**: [Site](https://lfreistech.vercel.app/)
+- **Luiz Felipe Reis**
+- [**E-mail**](mailto:lfreistech@gmail.com)
+- [**Portfólio**](https://lfreistech.vercel.app/)
 
 
 ### Explicação do `README.md`:
