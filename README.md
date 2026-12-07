@@ -101,8 +101,8 @@ Este projeto é licenciado sob a GNU GENERAL PUBLIC LICENSE. Consulte o arquivo 
 ## Contato
 
 - **Nome**: Luiz Felipe Reis
-- **E-mail**: [lfreis.contato@gmail.com](mailto:lfreis.contato@gmail.com)
-- **Portfólio**: [Behance](https://www.behance.net/lfreis)
+- **E-mail**: [lfreis.contato@gmail.com](mailto:lfreistech@gmail.com)
+- **Portfólio**: [Site](https://lfreistech.vercel.app/)
 
 
 ### Explicação do `README.md`:
