@@ -1,47 +1,54 @@
 {
-  "name": "desafio-backend-modulo-05-sistema-pdv-b2b-ifood-t08",
+  "name": "automated-bulk-emails",
   "version": "1.0.0",
-  "description": "![](https://i.imgur.com/xG74tOh.png)",
-  "main": "main.ts",
+  "description": "Aplicativo para disparo de emails em massa",
+  "author": "Luiz Felipe Pinto dos Reis",
+  "main": "dist/electron/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon ./src/main.ts",
-    "start": "node ./src/index.js",
-    "knex:rollback-all": "knex --knexfile ./src/database/knex/Environment.js migrate:rollback --all",
-    "knex:rollback": "knex --knexfile ./src/database/knex/Environment.js migrate:rollback",
-    "knex:migrate-latest": "knex --knexfile ./src/database/knex/Environment.js migrate:latest",
-    "knex:migrate-next": "knex --knexfile ./src/database/knex/Environment.js migrate:up",
-    "knex:migrate-make": "knex --knexfile ./src/database/knex/Environment.js migrate:make atualizar_produtos",
-    "knex:seed-make": "knex --knexfile ./src/database/knex/Environment.js seed:make categorias",
-    "knex:seed-run": "knex --knexfile ./src/database/knex/Environment.js seed:run",
-    "knex:preparar": "npm run knex:migrate-latest && npm run knex:seed-run"
+    "build": "npx tsc",
+    "dist:appimage": "npm run build && electron-builder --linux AppImage"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@aws-sdk/client-s3": "^3.454.0",
-    "@aws-sdk/lib-storage": "^3.454.0",
-    "@types/nodemailer": "^6.4.17",
-    "bcrypt": "^5.1.1",
-    "body-parser": "^1.20.2",
-    "dotenv": "^16.3.1",
-    "express": "^4.21.2",
-    "fs": "^0.0.1-security",
-    "handlebars": "^4.7.8",
-    "joi": "^17.11.0",
-    "jsonwebtoken": "^9.0.2",
-    "knex": "^3.0.1",
-    "multer": "^1.4.5-lts.1",
-    "nodemailer": "^6.10.0",
-    "pg": "^8.11.3"
+  "build": {
+    "appId": "com.luizfelipe.automatedbulkemails",
+    "productName": "Disparador de Emails",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "DevFelipreis",
+        "repo": "automated_bulk_emails"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "electron/public/**/*",
+      "prisma/schema.prisma",
+      "node_modules/.prisma/**/*",
+      "node_modules/@prisma/client/**/*",
+      "node_modules/@prisma/adapter-better-sqlite3/**/*",
+      "node_modules/better-sqlite3/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Network"
+    }
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "nodemon": "^3.0.1",
-    "sqlite3": "^5.1.6",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.7.3"
+    "@prisma/prisma7": "^7.10.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/nodemailer": "^8.0.2",
+    "electron": "^34.5.8",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-sqlite3": "^13.2.0",
+    "electron-updater": "^6.8.11",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.4"
   }
 }

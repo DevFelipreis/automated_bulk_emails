@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envio Automatizado de E-mails</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+    <div id="updateBanner" class="update-banner hidden" role="status">
+        <span id="updateBannerText"></span>
+        <div class="update-banner-actions">
+            <button id="downloadUpdateBtn" type="button" class="hidden">Baixar atualização</button>
+            <button id="installUpdateBtn" type="button" class="hidden">Reiniciar e atualizar</button>
+            <button id="dismissUpdateBtn" type="button">Fechar</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <h1>Disparador de E-mails Local</h1>
+            <small class="subtitle">Todos os dados ficam salvos localmente no seu computador (SQLite).</small>
+        </header>
+
+        <!-- 1. CADASTRO DO REMETENTE & SMTP (DETECÇÃO AUTOMÁTICA) -->
+        <section class="card">
+            <div class="toolbar no-margin">
+                <h2 class="no-margin">1. Meu E-mail de Envio (Configuração Única)</h2>
+                <button type="button" id="toggleSenderBtn" class="secondary hidden">Editar meu e-mail</button>
+            </div>
+
+            <!-- Resumo exibido quando já está salvo -->
+            <div id="senderSummary" class="hidden mt-12">
+                <p class="no-margin">
+                    Enviando como: <strong id="summarySenderText"></strong>
+                </p>
+            </div>
+
+            <!-- Formulário simples -->
+            <form id="senderForm" class="mt-12">
+                <div class="supported-box">
+                    <strong>Provedores detectados automaticamente:</strong>
+                    Gmail, Outlook, Hotmail, Live, Yahoo, iCloud, Zoho, UOL, BOL e Terra.
+                </div>
+
+                <div class="grid-2 mt-12">
+                    <div>
+                        <label for="senderName">Seu Nome e Sobrenome</label>
+                        <input type="text" id="senderName" placeholder="Ex: João da Silva" required />
+                    </div>
+                    <div>
+                        <label for="fromEmail">Seu E-mail</label>
+                        <input type="email" id="fromEmail" placeholder="joaodasilva@gmail.com" required />
+                    </div>
+                </div>
+
+                <div class="grid-2 mt-12">
+                    <div>
+                        <label for="senderName">Seu Nome (exibido para o cliente no email)</label>
+                        <input type="text" id="senderName" placeholder="Ex: Luiz Felipe" required />
+                    </div>
+                    <div>
+                        <label for="smtpPass">Senha de App (SMTP)</label>
+                        <input type="password" id="smtpPass" placeholder="Senha de App do seu provedor" required />
+                    </div>
+                </div>
+
+                <!-- Só abre automaticamente se o domínio não estiver na lista (ex: domínio próprio) -->
+                <div id="customSmtpFields" class="hidden mt-12">
+                    <small class="hint-text mb-8">
+                        Domínio personalizado detectado. Informe os dados SMTP do seu provedor:
+                    </small>
+                    <div class="grid-3">
+                        <div>
+                            <label for="smtpHost">Host SMTP</label>
+                            <input type="text" id="smtpHost" placeholder="smtp.seudominio.com.br" />
+                        </div>
+                        <div>
+                            <label for="smtpPort">Porta</label>
+                            <input type="number" id="smtpPort" value="587" />
+                        </div>
+                        <div class="checkbox-row">
+                            <input type="checkbox" id="smtpSecure" />
+                            <label for="smtpSecure" class="no-margin">SSL/TLS (465)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-14">
+                    <button type="submit">Salvar Meu E-mail</button>
+                    <span id="senderFeedback" class="status-msg"></span>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. DESTINATÁRIOS (POST + GET) -->
+        <section class="card">
+            <h2>2. E-mails Cadastrados (Destinatários)</h2>
+            <form id="recipientForm" class="grid-3">
+                <div>
+                    <label for="recipientName">Nome do Destinatário</label>
+                    <input type="text" id="recipientName" placeholder="Ex: Maria Silva" />
+                </div>
+                <div>
+                    <label for="recipientEmail">E-mail</label>
+                    <input type="email" id="recipientEmail" placeholder="cliente@empresa.com" required />
+                </div>
+                <div class="align-end">
+                    <button type="submit" class="w-full">+ Adicionar E-mail</button>
+                </div>
+            </form>
+            <div id="recipientFeedback" class="status-msg"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="recipientsTableBody">
+                    <tr>
+                        <td colspan="4" class="muted-text">Carregando...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. MENSAGEM HTML E DISPARO -->
+        <section class="card">
+            <h2>3. Mensagem HTML e Envio</h2>
+            <div class="mb-12">
+                <label for="emailSubject">Assunto do E-mail</label>
+                <input type="text" id="emailSubject" placeholder="Ex: Proposta de Trabalho - {{nome}}" required />
+            </div>
+
+            <div class="toolbar">
+                <label for="htmlContent" class="no-margin">
+                    Conteúdo HTML (use <code>{{nome}}</code> ou <code>{{email}}</code> para personalizar)
+                </label>
+                <div class="btn-group">
+                    <button type="button" id="askGeminiBtn" class="gemini">Pedir ao Gemini para criar</button>
+                    <input type="file" id="htmlFileInput" accept=".html,text/html" class="hidden" />
+                    <button type="button" id="uploadHtmlBtn">Carregar arquivo index.html</button>
+                </div>
+            </div>
+
+            <textarea id="htmlContent"
+                placeholder="Cole aqui a mensagem HTML gerada pelo Gemini, escreva seu HTML ou carregue um arquivo index.html..."></textarea>
+            <small id="pasteHint" class="hint-text">
+                Dica: ao clicar em <strong>Pedir ao Gemini para criar</strong>, o prompt vai copiado — basta abrir o
+                Gemini e <strong>colar a mensagem abaixo</strong>.
+            </small>
+
+            <div class="actions-row mt-14">
+                <button type="button" id="sendAllBtn" class="success">Enviar para todos os cadastrados</button>
+                <span id="sendFeedback" class="status-msg no-margin"></span>
+            </div>
+        </section>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

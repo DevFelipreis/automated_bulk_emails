@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+model SenderConfig {
+  id         Int      @id @default(1)
+  senderName String
+  fromEmail  String
+  smtpHost   String
+  smtpPort   Int      @default(587)
+  smtpSecure Boolean  @default(false)
+  smtpUser   String
+  smtpPass   String
+  updatedAt  DateTime @updatedAt
+}
+
+model Recipient {
+  id        Int      @id @default(autoincrement())
+  nome      String   @default("")
+  email     String   @unique
+  status    String   @default("pending")
+  lastError String?
+  createdAt DateTime @default(now())
+}
